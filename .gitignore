@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Node / Build
+node_modules/
+dist/
+out/
+.cache/
+
+# Media / Temporary render artifacts
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.mp3
+*.m4a
+*.raw
+tmp/
+scratch/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.log

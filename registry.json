@@ -1,0 +1,165 @@
+{
+  "schema_version": "2.0.0",
+  "repo": "samou25/oussama-skills",
+  "global_rules": "RULES.md",
+  "version": "1.0.0",
+  "updated_at": "2027-01-01",
+  "universal_laws": {
+    "domain_routing": true,
+    "auto_load_domain_core": true,
+    "selective_core_usage": true,
+    "specialized_on_demand_with_auto_core": true,
+    "smart_cross_skill_borrowing": true,
+    "updatable_and_extensible": true
+  },
+  "domains": {
+    "video": {
+      "label_ar": "الفيديو والمونتاج",
+      "path": "domains/video",
+      "rules": "domains/video/RULES.md",
+      "readme": "domains/video/README.md",
+      "status": "active",
+      "defaults": {
+        "clean_audio_no_music": true,
+        "target_lufs": -14.0,
+        "exports": [
+          "1080x1920@30fps (CRF 18, +faststart)",
+          "720x1280@30fps (CRF 22-26, +faststart)"
+        ]
+      },
+      "core": [
+        {
+          "name": "video-production-pipeline",
+          "path": "domains/video/core/video-production-pipeline",
+          "description": "Mandatory core video workflow (Edge TTS, faster-whisper, FFmpeg/SoX, offline Arabic fonts, RTL rules, QA, -14 LUFS).",
+          "capabilities": ["edge-tts", "faster-whisper", "ffmpeg", "sox", "arabic-rtl", "loudnorm-14lufs"],
+          "scripts": [],
+          "references": []
+        },
+        {
+          "name": "remotion-best-practices",
+          "path": "domains/video/core/remotion-best-practices",
+          "upstream_repo": "https://github.com/remotion-dev/remotion",
+          "skills_repo": "https://github.com/remotion-dev/skills",
+          "description": "Core Remotion v4.0.553 + Three.js/R3F/drei + motion-blur programmatic React video engine.",
+          "capabilities": ["remotion-v4", "three-js", "r3f", "motion-blur", "captions", "transitions"],
+          "scripts": [],
+          "references": []
+        },
+        {
+          "name": "lemo-opuscar",
+          "path": "domains/video/core/lemo-opuscar",
+          "upstream_repo": "https://github.com/lemomo-ai/lemo-opuscar",
+          "description": "On-demand library of 99 code-made film styles (load only the single STYLE.md needed).",
+          "capabilities": ["99-film-styles", "visual-direction", "style-md-on-demand"],
+          "scripts": [],
+          "references": []
+        }
+      ],
+      "specialized": [
+        {
+          "name": "maqam",
+          "aliases": ["مقام", "مقامات", "تلاوة", "تجويد", "قرار وجواب"],
+          "path": "domains/video/specialized/maqam",
+          "description": "Arabic maqam & Quranic recitation analysis vertical reel blueprint (dark espresso <-> warm parchment).",
+          "capabilities": ["dual-polarity-theme", "f0-pitch-contour", "madd-6-counter", "student-split-mode", "register-ladder", "quran-word-highlight"],
+          "borrowable_modules": ["f0-pitch-contour", "madd-6-counter", "quran-word-highlight", "dual-polarity-theme"],
+          "scripts": [],
+          "references": []
+        },
+        {
+          "name": "mawaiz",
+          "aliases": ["مواعظ", "موعظة", "mawiza", "أسلوب مواعظ", "زكريا حسين"],
+          "path": "domains/video/specialized/mawaiz",
+          "description": "Symbolic 2.5D/3D visual-metaphor montage for Arabic wisdom, admonitions, family & spirituality reels.",
+          "capabilities": ["najdi-diorama-3d", "6-mood-palettes", "2-tier-semantic-captions", "3d-extruded-arabic-title", "whip-pan-motion-blur", "procedural-foley-sfx", "script-whisper-alignment"],
+          "borrowable_modules": ["3d-extruded-arabic-title", "whip-pan-motion-blur", "najdi-house-r3f", "analyze_voiceover.py", "cutout_props.py", "synth_foley_sfx.py"],
+          "scripts": [
+            "domains/video/specialized/mawaiz/scripts/analyze_voiceover.py",
+            "domains/video/specialized/mawaiz/scripts/bootstrap_env.sh",
+            "domains/video/specialized/mawaiz/scripts/cutout_props.py",
+            "domains/video/specialized/mawaiz/scripts/synth_foley_sfx.py"
+          ],
+          "references": [
+            "domains/video/specialized/mawaiz/references/metaphor_playbook.md",
+            "domains/video/specialized/mawaiz/references/visual_grammar_and_3d.md"
+          ]
+        },
+        {
+          "name": "pediatrie-v4",
+          "aliases": ["pédiatrie v4", "pediatrie v4"],
+          "path": "domains/video/specialized/pediatrie-v4",
+          "description": "Ultra-kinetic Arabic medical & pediatrics explainer reel (word karaoke, camera rig, 3D clay sprites, stingers, cursor, 24-bar EQ).",
+          "capabilities": ["word-karaoke", "dual-wrapper-camera-rig", "chroma-cutout-sprites", "diagonal-stingers", "interactive-cursor", "live-24bar-eq", "editing-only-sfx"],
+          "borrowable_modules": ["live-24bar-eq", "interactive-cursor", "diagonal-stingers", "build_audio_v4.py", "cutout_sprites.py"],
+          "scripts": [
+            "domains/video/specialized/pediatrie-v4/scripts/build_audio_v4.py",
+            "domains/video/specialized/pediatrie-v4/scripts/build_v4_composition.py",
+            "domains/video/specialized/pediatrie-v4/scripts/cutout_sprites.py"
+          ],
+          "references": []
+        },
+        {
+          "name": "pediatrie-v4-5",
+          "aliases": ["pédiatrie v 4.5", "pédiatrie v4.5", "pediatrie v 4.5", "pediatrie v4.5"],
+          "path": "domains/video/specialized/pediatrie-v4-5",
+          "description": "Branded talking-doctor upgrade of v4 (fixed circular logo, 6-frame lip-sync avatar + blink, personal closing voiceover & Follow CTA).",
+          "capabilities": ["circular-logo-padder", "6-frame-lip-sync-avatar", "pure-voice-viseme-analysis", "personal-cta-outro", "unified-onupdate-engine"],
+          "borrowable_modules": ["build_doctor_assets.py", "build_audio_v45.py", "unified-onupdate-engine", "personal-cta-outro"],
+          "scripts": [
+            "domains/video/specialized/pediatrie-v4-5/scripts/build_audio_v4.py",
+            "domains/video/specialized/pediatrie-v4-5/scripts/build_audio_v45.py",
+            "domains/video/specialized/pediatrie-v4-5/scripts/build_doctor_assets.py",
+            "domains/video/specialized/pediatrie-v4-5/scripts/build_v45_composition.py",
+            "domains/video/specialized/pediatrie-v4-5/scripts/cutout_sprites.py"
+          ],
+          "references": []
+        }
+      ]
+    },
+    "reverse-engineering": {
+      "label_ar": "الاستنساخ العكسي (REA)",
+      "path": "domains/reverse-engineering",
+      "rules": "domains/reverse-engineering/RULES.md",
+      "readme": "domains/reverse-engineering/README.md",
+      "status": "core_ready",
+      "core": [
+        {
+          "name": "reverse-engineer-anything",
+          "path": "domains/reverse-engineering/core/reverse-engineer-anything",
+          "upstream_repo": "https://github.com/morluto/rea",
+          "cli_acquisition": "npx -y rea-agents@latest",
+          "description": "REA core workflow for native, JVM, managed, Electron/JavaScript, Android APK, firmware, captures, and AgentEnv bundles.",
+          "capabilities": ["binary-analysis", "electron-asar", "android-apk", "jvm-bytecode", "managed-dotnet", "firmware", "web-capture", "agent-env"],
+          "scripts": [],
+          "references": [
+            "domains/reverse-engineering/core/reverse-engineer-anything/references/android-applications.md",
+            "domains/reverse-engineering/core/reverse-engineer-anything/references/connection-and-recovery.md",
+            "domains/reverse-engineering/core/reverse-engineer-anything/references/desktop-build.md",
+            "domains/reverse-engineering/core/reverse-engineer-anything/references/environments.md",
+            "domains/reverse-engineering/core/reverse-engineer-anything/references/evidence-workflows.md",
+            "domains/reverse-engineering/core/reverse-engineer-anything/references/javascript-applications.md",
+            "domains/reverse-engineering/core/reverse-engineer-anything/references/native-and-artifacts.md",
+            "domains/reverse-engineering/core/reverse-engineer-anything/references/runtime-observation.md",
+            "domains/reverse-engineering/core/reverse-engineer-anything/references/vb6-native-ocx.md"
+          ]
+        }
+      ],
+      "specialized": []
+    },
+    "app-building": {
+      "label_ar": "بناء التطبيقات من الصفر",
+      "path": "domains/app-building",
+      "rules": "domains/app-building/RULES.md",
+      "readme": "domains/app-building/README.md",
+      "status": "scaffolded",
+      "core": [],
+      "specialized": []
+    }
+  },
+  "template_path": "domains/_template",
+  "shared_scripts": [
+    "scripts/bootstrap_video_env.sh",
+    "scripts/sync_to_local_skills.sh"
+  ]
+}
