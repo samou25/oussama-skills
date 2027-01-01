@@ -2,7 +2,7 @@
   "schema_version": "2.0.0",
   "repo": "samou25/oussama-skills",
   "global_rules": "RULES.md",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "updated_at": "2027-01-01",
   "universal_laws": {
     "domain_routing": true,
@@ -123,6 +123,16 @@
       "rules": "domains/reverse-engineering/RULES.md",
       "readme": "domains/reverse-engineering/README.md",
       "status": "core_ready",
+      "mandatory_on_reconstruction": [
+        {
+          "name": "human-crafted-ui",
+          "path": "domains/app-building/core/human-crafted-ui",
+          "upstream_repos": [
+            "https://github.com/pbakaus/impeccable",
+            "https://github.com/anthropics/skills"
+          ]
+        }
+      ],
       "core": [
         {
           "name": "reverse-engineer-anything",
@@ -148,12 +158,33 @@
       "specialized": []
     },
     "app-building": {
-      "label_ar": "بناء التطبيقات من الصفر",
+      "label_ar": "بناء البرامج والتطبيقات من الأول",
       "path": "domains/app-building",
       "rules": "domains/app-building/RULES.md",
       "readme": "domains/app-building/README.md",
-      "status": "scaffolded",
-      "core": [],
+      "status": "core_ready",
+      "core": [
+        {
+          "name": "human-crafted-ui",
+          "path": "domains/app-building/core/human-crafted-ui",
+          "upstream_repos": [
+            "https://github.com/pbakaus/impeccable",
+            "https://github.com/anthropics/skills"
+          ],
+          "description": "Mandatory anti-AI-slop human product design system and craft floor for every app, web UI, mobile app (Android/iOS), desktop app, and reverse-engineering reconstruction.",
+          "capabilities": [
+            "anti-ai-slop",
+            "two-pass-design",
+            "native-android-compose-craft",
+            "web-pwa-craft",
+            "arabic-rtl-design",
+            "app-icon-craft",
+            "upstream-github-design-skills"
+          ],
+          "scripts": [],
+          "references": []
+        }
+      ],
       "specialized": []
     }
   },

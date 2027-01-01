@@ -9,7 +9,7 @@
 1. عند استلام أي طلب، حدّد **المجال** أولاً:
    - **إنتاج / مونتاج / صوت / تحريك فيديو** ← [`domains/video/`](./domains/video/README.md)
    - **استنساخ عكسي / تفكيك / تحليل تطبيقات وملفات ثنائية أو APK أو Electron/ASAR أو بيئة Web AgentEnv** ← [`domains/reverse-engineering/`](./domains/reverse-engineering/README.md)
-   - **بناء تطبيق أو موقع أو SaaS أو API من الصفر** ← [`domains/app-building/`](./domains/app-building/README.md)
+   - **بناء البرامج والتطبيقات من الأول (Web / PWA / Android / Desktop / SaaS / API)** ← [`domains/app-building/`](./domains/app-building/README.md)
 2. ادخل مباشرةً إلى `domains/<domain>/` واقرأ `RULES.md` الخاص بالمجال دون خلط قواعد مجال غير ذي صلة.
 
 ---
@@ -27,8 +27,8 @@
 - اختر من `domains/<domain>/core/` **فقط** الأدوات والمهارات التي يخدمها الطلب الحالي فعلياً.
 - أمثلة:
   - في **`video`**: لا تستخدم `Edge TTS` إذا أرسل المستخدم صوتاً حقيقياً؛ اختر `Remotion` أو `HyperFrames` حسب الحاجة؛ لا تقرأ `Lemo-Opuscar` إلا عند طلب/حاجة لأسلوب منها.
-  - في **`reverse-engineering`**: استدعِ **`REA` (`morluto/rea`)** واختر **فقط** المسار/الأداة المناسبة لنوع الهدف (مثلاً `JS/ASAR` أو `APK` أو `Native` أو `Web Capture`) — وتجاوز `REA` تماماً في تحليل المستودعات المصدرية العادية.
-  - في **`app-building`**: اختر حزمة التقنيات المناسبة للمنصة المطلوبة فقط (`Web/PWA` أو `Android` أو `Backend/API`).
+  - في **`reverse-engineering`**: استدعِ **`REA` (`morluto/rea`)** واختر **فقط** المسار/الأداة المناسبة لنوع الهدف (مثلاً `JS/ASAR` أو `APK` أو `Native` أو `Web Capture`) — وتجاوز `REA` تماماً في تحليل المستودعات المصدرية العادية؛ وعند الانتقال إلى **إعادة بناء واجهة أو تطبيق** فعّل إلزامياً **`human-crafted-ui`**.
+  - في **`app-building`**: فعّل إلزامياً **`human-crafted-ui`** لكل واجهة وهوية بصرية وأيقونة (مع استدعاء مستودعات GitHub المرجعية المضادة لبصمات الذكاء الاصطناعي عند الحاجة: `pbakaus/impeccable` و`anthropics/skills/frontend-design`)، واختر حزمة التقنيات المناسبة للمنصة المطلوبة فقط (`Web/PWA` أو `Android` أو `Desktop` أو `Backend/API`).
 
 ---
 
@@ -44,7 +44,7 @@
 
 يجوز للوكيل — بطلب المستخدم أو بمبادرة ذكية عند اكتشاف الحاجة — أن يستعير مكوناً أو سكربتاً أو قاعدة من:
 - **مهارة فرعية شقيقة داخل نفس المجال** (مثلاً: استعارة منحنى `F0` من `maqam`، أو الأفاتار المتكلم و`EQ` الحي من `pediatrie-v4-5`، أو عناوين `3D` و`Whip-Pan` و`Foley` من `mawaiz`).
-- **أو ربط نظيف بين مجالين متكاملين** (مثلاً: توثيق الأدلة والسلوك عبر `domains/reverse-engineering/` ثم تسليم المواصفات لتنفيذ إعادة بناء نظيفة في `domains/app-building/`).
+- **أو ربط نظيف بين مجالين متكاملين** (مثلاً: توثيق الأدلة والسلوك عبر `domains/reverse-engineering/` ثم تسليم المواصفات لتنفيذ إعادة بناء نظيفة في `domains/app-building/` مع التفعيل الإلزامي لمهارة **[`human-crafted-ui`](./domains/app-building/core/human-crafted-ui/SKILL.md)** لمنع أي بصمات ذكاء اصطناعي في الواجهات).
 
 ---
 
